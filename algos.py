@@ -38,6 +38,7 @@ def strassen(A, B):
         return [[A[0][0] * B[0][0]]]
     a, b, c, d = split(A)
     e, f, g, h = split(B)
+    
     p1 = strassen(a, sub(f, h))
     p2 = strassen(add(a, b), h)
     p3 = strassen(add(c, d), e)
