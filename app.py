@@ -71,13 +71,17 @@ if st.button("Jalankan pengujian"):
 
 st.header("5. Analisis kompleksitas")
 
+st.header("5. Analisis kompleksitas")
+
+
 st.markdown("**Iteratif (tiga loop)**")
 st.latex(r"T(n) = \sum_{i=1}^{n}\sum_{j=1}^{n}\sum_{k=1}^{n} 1 = n^{3} \;\Rightarrow\; \Theta(n^{3})")
 
-st.markdown("**Strassen (rekurens + Teorema Master)**")
-st.latex(r"T(n) = 7\,T\!\left(\frac{n}{2}\right) + c\,n^{2}")
-st.markdown("a = 7, b = 2, f(n) = n². Bandingkan n^(log₂ 7) dengan n²:")
-st.latex(r"n^{\log_2 7} \approx n^{2{,}81} > n^{2} \;\Rightarrow\; T(n) = \Theta(n^{\log_2 7}) \approx \Theta(n^{2{,}81})")
+
+st.markdown("**Strassen (relasi rekurensi)**")
+st.markdown("Operasi dasar: perkalian. Ada 7 panggilan rekursif pada ukuran n/2.")
+st.latex(r"T(n)=\begin{cases}1, & n=1\\ 7\,T\!\left(\dfrac{n}{2}\right), & n>1\end{cases} \;\Rightarrow\; T(n) = \Theta(n^{\log_2 7}) \approx \Theta(n^{2{,}81})")
+
 
 n_klub = len(nama_klub)
 k = n_klub.bit_length() - 1
@@ -85,4 +89,3 @@ st.markdown(f"**Pada matriks peringkat ini (n = {n_klub}):**")
 st.write(f"- Iteratif: {n_klub}³ = {n_klub**3} perkalian.")
 st.write(f"- Strassen: 7^{k} = {7**k} perkalian dasar, karena rekursinya turun {k} tingkat sampai ukuran 1×1.")
 st.caption("Isi matriks (peluang antar klub) tidak memengaruhi jumlah operasi. Hanya ukuran n yang menentukan.")
-
