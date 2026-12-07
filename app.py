@@ -24,16 +24,11 @@ st.bar_chart(tabel_kuat)
 
 st.header("3. Simulasi pertandingan")
 st.caption("Matriks ini SINTETIS, dihitung dari selisih kekuatan. Bukan hasil pertandingan asli.")
-st.latex(r"M_{ij} = \frac{1}{1 + e^{-(s_i - s_j)/2}}")
 st.write("Baris i, kolom j = peluang klub di baris i menang atas klub di kolom j. Diagonal 0 karena klub tidak melawan dirinya sendiri.")
-
-st.subheader("Cara menghitung matriks M")
 st.latex(r"M_{ij} = \frac{1}{1 + e^{-(s_i - s_j)/2}}, \quad M_{ii} = 0")
 st.markdown(
     "- $s_i$ = kekuatan klub ke-$i$ (rata-rata Overall 11 pemain terbaik)\n"
     "- Selisih $s_i - s_j$ besar → peluang mendekati 1\n"
-    "- Selisih 0 → peluang 0,5\n"
-    "- Diagonal 0 karena klub tidak melawan dirinya sendiri"
 )
 
 M = bangun_matriks(skor_klub)
