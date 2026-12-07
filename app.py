@@ -71,8 +71,6 @@ if st.button("Jalankan pengujian"):
 
 st.header("5. Analisis kompleksitas")
 
-st.header("5. Analisis kompleksitas")
-
 
 st.markdown("**Iteratif (tiga loop)**")
 st.latex(r"T(n) = \sum_{i=1}^{n}\sum_{j=1}^{n}\sum_{k=1}^{n} 1 = n^{3} \;\Rightarrow\; \Theta(n^{3})")
@@ -89,3 +87,18 @@ st.markdown(f"**Pada matriks peringkat ini (n = {n_klub}):**")
 st.write(f"- Iteratif: {n_klub}³ = {n_klub**3} perkalian.")
 st.write(f"- Strassen: 7^{k} = {7**k} perkalian dasar, karena rekursinya turun {k} tingkat sampai ukuran 1×1.")
 st.caption("Isi matriks (peluang antar klub) tidak memengaruhi jumlah operasi. Hanya ukuran n yang menentukan.")
+
+st.header("Kesimpulan")
+st.write(
+    "Dari hasil percobaan, untuk matriks berukuran kecil seperti n = 16, "
+    "metode iteratif lebih cepat daripada Strassen. Strassen memang "
+    "mengurangi jumlah perkalian (2401 dibanding 4096), tapi ia butuh jauh "
+    "lebih banyak penjumlahan dan harus berkali-kali membagi serta "
+    "menggabungkan matriks, sehingga waktunya malah lebih lama."
+)
+st.write(
+    "Meski begitu, kalau dilihat dari kompleksitasnya, Strassen "
+    "Θ(n^2,81) tumbuh lebih lambat daripada iteratif Θ(n^3). Jadi kalau "
+    "ukuran matriksnya terus diperbesar, pada suatu titik Strassen akan "
+    "menyusul dan menjadi lebih cepat."
+)
